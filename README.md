@@ -45,7 +45,7 @@ TODO (T26): how to run training and how to start the UI.
 ```
 app/                 Streamlit user interface
 data/raw/            newsgroup_posts.csv (original data, never edited)
-data/processed/      cleaned data (generated, not in git)
+data/processed/      clean.csv (in git, rebuilt by scripts/make_dataset.py); other files not in git
 data/splits/         train/validation/test post_id lists (in git, shared by all models)
 models/              trained models (generated, not in git)
 notebooks/           exploration and experiments, named 01_eda.ipynb, 02_baseline.ipynb, ...
