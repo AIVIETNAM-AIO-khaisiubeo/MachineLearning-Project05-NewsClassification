@@ -16,6 +16,7 @@ env/
 # Generated data and trained models (recreate them by running the pipeline)
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/clean.csv
 models/*
 !models/.gitkeep
 
