@@ -18,6 +18,9 @@ import numbers
 
 import pandas as pd
 
+from newsclf.split import make_stratified_split
+from newsclf.data import save_split_ids
+
 from newsclf.clean import DROP_REASONS, EMAIL_TOKEN, URL_TOKEN, clean_posts, count_words
 from newsclf.config import (
     CLEAN_DATA_PATH,
@@ -153,6 +156,16 @@ def main() -> None:
     print(f"Saved the summary to {SUMMARY_PATH.relative_to(ROOT_DIR)}")
 
     # T6: split `clean` into train/validation/test here and save the post_id lists to data/splits/
+    # Modify wherever my code looks shitty - btue
+
+    train_data, test_data, val_data = make_stratified_split(pd.read_csv('processed\\clean.csv'),
+                                                            test_size = 0.15,
+                                                            val_size = 0.15,
+                                                            chosen_random_state = 42)
+
+    save_split_ids(train_data=train_data, test_data=test_data, val_data=val_data)
+
+
 
 
 if __name__ == "__main__":
