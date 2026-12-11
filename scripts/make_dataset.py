@@ -11,7 +11,7 @@ Writes  data/processed/clean.csv      the cleaned posts that every model uses (n
                                       group (in git: the numbers for the report)
 
 The rules are explained in reports/cleaning_decisions.md and implemented in
-src/newsclf/clean.py. Task T6 adds the train/validation/test split to this script.
+src/newsclf/clean.py. The script also writes the train/validation/test split to data/splits/ (T6)
 """
 
 import numbers
@@ -156,14 +156,10 @@ def main() -> None:
     print(f"Saved the summary to {SUMMARY_PATH.relative_to(ROOT_DIR)}")
 
     # T6: split `clean` into train/validation/test here and save the post_id lists to data/splits/
-    # Modify wherever my code looks shitty - btue
-
-    train_data, test_data, val_data = make_stratified_split(pd.read_csv('processed\\clean.csv'),
-                                                            test_size = 0.15,
-                                                            val_size = 0.15,
-                                                            chosen_random_state = 42)
+    train_data, val_data, test_data = make_stratified_split(clean, test_size = 0.15, val_size = 0.15)
 
     save_split_ids(train_data=train_data, test_data=test_data, val_data=val_data)
+    print(f"Saved the split ({len(train_data):,} train / {len(val_data):,} val / {len(test_data):,} test) to data/splits")
 
 
 
