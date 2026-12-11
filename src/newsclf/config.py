@@ -16,16 +16,9 @@ import random
 from pathlib import Path
 
 import numpy as np
-
-# ---------------------------------------------------------------------------
-# Reproducibility
-# ---------------------------------------------------------------------------
 SEED = 42
 
-# ---------------------------------------------------------------------------
-# Paths (all relative to the repository root, so they work on every machine)
 # src/newsclf/config.py -> parents[2] is the repository root
-# ---------------------------------------------------------------------------
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
 DATA_DIR = ROOT_DIR / "data"
@@ -38,9 +31,6 @@ MODELS_DIR = ROOT_DIR / "models"  # trained models (T12), not committed to git
 REPORTS_DIR = ROOT_DIR / "reports"  # written decisions and summaries for the report
 FIGURES_DIR = REPORTS_DIR / "figures"  # charts for the report
 
-# ---------------------------------------------------------------------------
-# Dataset columns
-# ---------------------------------------------------------------------------
 ID_COL = "post_id"
 TEXT_COL = "text"
 TARGET_20 = "newsgroup"  # 20 fine-grained classes
@@ -55,7 +45,7 @@ def set_seed(seed: int = SEED) -> None:
     np.random.seed(seed)
     try:
         import torch
-    except ImportError:  # PyTorch is only needed for the deep learning tasks
+    except ImportError:  
         return
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
