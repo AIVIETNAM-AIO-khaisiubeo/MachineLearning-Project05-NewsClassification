@@ -158,10 +158,9 @@ def main() -> None:
     # T6: split `clean` into train/validation/test here and save the post_id lists to data/splits/
     # Modify wherever my code looks shitty - btue
 
-    train_data, test_data, val_data = make_stratified_split(pd.read_csv('processed\\clean.csv'),
+    train_data, test_data, val_data = make_stratified_split(pd.read_csv(CLEAN_DATA_PATH),
                                                             test_size = 0.15,
-                                                            val_size = 0.15,
-                                                            chosen_random_state = 42)
+                                                            val_size = 0.15)
 
     save_split_ids(train_data=train_data, test_data=test_data, val_data=val_data)
 
