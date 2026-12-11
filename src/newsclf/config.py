@@ -30,6 +30,7 @@ SPLITS_DIR = DATA_DIR / "splits"  # train/val/test post_id lists (T6), committed
 MODELS_DIR = ROOT_DIR / "models"  # trained models (T12), not committed to git
 REPORTS_DIR = ROOT_DIR / "reports"  # written decisions and summaries for the report
 FIGURES_DIR = REPORTS_DIR / "figures"  # charts for the report
+RESULTS_DIR = REPORTS_DIR / "results"  # one metrics file per model (T7)
 
 ID_COL = "post_id"
 TEXT_COL = "text"
@@ -37,6 +38,8 @@ TARGET_20 = "newsgroup"  # 20 fine-grained classes
 TARGET_6 = "topic_group"  # 6 coarse classes
 EXPECTED_COLUMNS = [ID_COL, TEXT_COL, TARGET_20, TARGET_6]
 EXPECTED_ROWS = 18_846  # rows in the raw file, before cleaning
+
+
 
 
 def set_seed(seed: int = SEED) -> None:
