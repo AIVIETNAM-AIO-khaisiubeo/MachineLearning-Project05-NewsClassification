@@ -1,6 +1,6 @@
 from sklearn.model_selection import train_test_split
 import pandas as pd
-from src.newsclf.config import SEED
+from newsclf.config import SEED
 
 def make_stratified_split(clean_data, test_size = 0.15, val_size = 0.15):
     test_val_size = test_size + val_size

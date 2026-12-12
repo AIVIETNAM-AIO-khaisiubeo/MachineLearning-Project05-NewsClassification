@@ -37,11 +37,10 @@ def evaluate_model(target_true, target_pred, train_time, pred_time, model_name, 
 #we save the result into a json file, so that both 1D array(accuracy, macro f1) and 2D array(confusion matrix) are savable
 def save_evaluation_report(results):
     
-    filename = f"{results[time.time()]}_{results['model_name']}_{results['target_name']}.json"
+    filename = f"{results['model_name']}_{results['target_name']}.json"
     filepath = os.path.join(REPORTS_DIR, filename)
     
     with open(filepath, 'w', encoding='utf-8') as f:
         json.dump(results, f, indent=4)
         
     print(f"Evaluation report saved to: {filepath}")
-    return filepath
