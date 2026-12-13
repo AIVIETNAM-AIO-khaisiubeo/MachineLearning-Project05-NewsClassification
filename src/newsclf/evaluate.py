@@ -2,7 +2,7 @@ import json
 import os
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix, classification_report
 from newsclf.config import TARGET_6, REPORTS_DIR
-import time
+from datetime import datetime
 
 def evaluate_model(target_true, target_pred, train_time, pred_time, model_name, target_name = TARGET_6):
 
@@ -29,15 +29,15 @@ def evaluate_model(target_true, target_pred, train_time, pred_time, model_name, 
         "num_samples": len(target_true),
         "class_report": class_report,
         "confusion_matrix": cm_normalized.tolist(),
-        "labels": labels
+        "labels": labels,
     }
     
     return results
 
 #we save the result into a json file, so that both 1D array(accuracy, macro f1) and 2D array(confusion matrix) are savable
 def save_evaluation_report(results):
-    
-    filename = f"{results['model_name']}_{results['target_name']}.json"
+    timestamp = datetime.now().strftime("%y%m%d_%H%M")
+    filename = f"{results['model_name']}_{results['target_name']}_{timestamp}.json"
     filepath = os.path.join(REPORTS_DIR, filename)
     
     with open(filepath, 'w', encoding='utf-8') as f:
