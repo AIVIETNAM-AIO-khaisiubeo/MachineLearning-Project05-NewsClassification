@@ -9,7 +9,7 @@ Run from the repository root:
 Writes
     data/processed/embeddings_all_minilm_l6_v2_<train|val|test>.npy (+ .json)   embeddings (not in git)
     reports/results/minilm_embeddings_logistic_regression_<task>_test.json     scores and times (in git)
-    models/embed_minilm_logreg_<6|20>.joblib                                   trained pipelines (not in git)
+    models/embed_minilm_logreg_<6|20>.joblib (+ .json)   trained pipelines, saved with save_model (T12, not in git)
 
 The first run downloads the encoder (about 90 MB) and encodes all 18,143 posts,
 which takes a few minutes on a laptop CPU and well under a minute on a GPU.
@@ -17,12 +17,11 @@ which takes a few minutes on a laptop CPU and well under a minute on a GPU.
 
 import argparse
 
-import joblib
-
-from newsclf.config import MODELS_DIR, ROOT_DIR, set_seed
+from newsclf.config import ROOT_DIR, set_seed
 from newsclf.data import load_splits
 from newsclf.embeddings import EMBEDDING_MODEL, MODEL_KEY, encode_splits, train_and_evaluate_embeddings
 from newsclf.evaluate import results_table
+from newsclf.model_io import save_model
 
 
 def main() -> None:
@@ -40,12 +39,10 @@ def main() -> None:
         print(f"  {name:5s} {part['X'].shape}, encoded in {part['encode_time_sec']:.1f} s on {part['device']}")
     print()
 
-    MODELS_DIR.mkdir(parents=True, exist_ok=True)
     for number_of_classes in [6, 20]:
         print(f"Embeddings + Logistic Regression, {number_of_classes} classes:")
         pipeline, results = train_and_evaluate_embeddings(number_of_classes, splits, embeddings)
-        path = MODELS_DIR / f"{MODEL_KEY}_{number_of_classes}.joblib"
-        joblib.dump(pipeline, path)
+        path = save_model(pipeline, MODEL_KEY, number_of_classes, results)
         print(f"  best C on validation = {results['best_C']:g}")
         print(f"  accuracy {results['accuracy']:.4f}, macro-F1 {results['macro_f1']:.4f}, "
               f"classifier trained in {results['train_time_sec']:.1f} s -> {path.relative_to(ROOT_DIR)}\n")
