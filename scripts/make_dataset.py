@@ -5,21 +5,19 @@ Run from the repository root:
     python scripts/make_dataset.py
 
 Reads   data/raw/newsgroup_posts.csv
-Writes  data/processed/clean.csv      the cleaned posts that every model uses (not in git)
+Writes  data/processed/clean.csv      the cleaned posts that every model uses (in git)
         data/processed/dropped.csv    the removed posts with the reason, to check by eye (not in git)
         reports/cleaning_summary.md   posts removed per step, per newsgroup and per topic
                                       group (in git: the numbers for the report)
+        data/splits/*_ids.csv         train/validation/test post_id lists (T6, in git)
 
 The rules are explained in reports/cleaning_decisions.md and implemented in
-src/newsclf/clean.py. Task T6 adds the train/validation/test split to this script.
+src/newsclf/clean.py. The split is made by src/newsclf/split.py.
 """
 
 import numbers
 
 import pandas as pd
-
-from newsclf.split import make_stratified_split
-from newsclf.data import save_split_ids
 
 from newsclf.clean import DROP_REASONS, EMAIL_TOKEN, URL_TOKEN, clean_posts, count_words
 from newsclf.config import (
@@ -29,11 +27,14 @@ from newsclf.config import (
     RAW_DATA_PATH,
     REPORTS_DIR,
     ROOT_DIR,
+    SPLITS_DIR,
     TARGET_6,
     TARGET_20,
     TEXT_COL,
     set_seed,
 )
+from newsclf.data import save_split_ids
+from newsclf.split import make_stratified_split
 
 DROPPED_DATA_PATH = PROCESSED_DIR / "dropped.csv"
 SUMMARY_PATH = REPORTS_DIR / "cleaning_summary.md"
@@ -155,16 +156,11 @@ def main() -> None:
     print(f"Saved {len(dropped):,} dropped posts to {DROPPED_DATA_PATH.relative_to(ROOT_DIR)}")
     print(f"Saved the summary to {SUMMARY_PATH.relative_to(ROOT_DIR)}")
 
-    # T6: split `clean` into train/validation/test here and save the post_id lists to data/splits/
-    # Modify wherever my code looks shitty - btue
-
-    train_data, test_data, val_data = make_stratified_split(pd.read_csv(CLEAN_DATA_PATH),
-                                                            test_size = 0.15,
-                                                            val_size = 0.15)
-
-    save_split_ids(train_data=train_data, test_data=test_data, val_data=val_data)
-
-
+    # T6: split the cleaned posts 70/15/15, stratified by newsgroup, and save the post_id lists
+    train_data, val_data, test_data = make_stratified_split(clean, test_size=0.15, val_size=0.15)
+    save_split_ids(train_data=train_data, val_data=val_data, test_data=test_data)
+    print(f"Saved the split ({len(train_data):,} train / {len(val_data):,} val / "
+          f"{len(test_data):,} test posts) to {SPLITS_DIR.relative_to(ROOT_DIR)}")
 
 
 if __name__ == "__main__":
