@@ -37,6 +37,7 @@ SPLITS_DIR = DATA_DIR / "splits"  # train/val/test post_id lists (T6), committed
 MODELS_DIR = ROOT_DIR / "models"  # trained models (T12), not committed to git
 REPORTS_DIR = ROOT_DIR / "reports"  # written decisions and summaries for the report
 FIGURES_DIR = REPORTS_DIR / "figures"  # charts for the report
+RESULTS_DIR = REPORTS_DIR / "results"  # one metrics file (JSON) per model and task (T7), committed to git
 
 # ---------------------------------------------------------------------------
 # Dataset columns
