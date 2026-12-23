@@ -53,7 +53,7 @@ def train_and_eval_nb(number_of_classes = 6):
     if (number_of_classes == 6):
         results = evaluate_model(y_test, y_pred, train_time, pred_time, MODEL_NAMES['nb'], TARGET_6)
     elif (number_of_classes == 20):
-        results = evaluate_model(y_test, y_pred, train_time, pred_time, MODEL_NAMES['nb'] TARGET_20)
+        results = evaluate_model(y_test, y_pred, train_time, pred_time, MODEL_NAMES['nb'], TARGET_20)
     save_evaluation_report(results)
     return pipeline
 
