@@ -44,23 +44,35 @@ def target_column(number_of_classes: int) -> str:
 def make_classifier(model: str):
     """A new, untrained classifier for the model key 'nb', 'logreg' or 'linsvm'."""
     if model == "nb":
-        return MultinomialNB(alpha=1.0)
+        return MultinomialNB(alpha=0.1)
     if model == "logreg":
-        return LogisticRegression(max_iter=1000, random_state=SEED)
+        return LogisticRegression(max_iter=1000, random_state=SEED, C = 1)
     if model == "linsvm":
-        return LinearSVC(max_iter=1000, random_state=SEED)
+        return LinearSVC(max_iter=1000, random_state=SEED, C = 1)
     raise ValueError(f"unknown model {model!r}; use one of {list(MODEL_NAMES)}")
 
 
 def make_pipeline(model: str) -> Pipeline:
     """TF-IDF followed by the classifier, not yet trained."""
-    return Pipeline([("tfidf", TfidfVectorizer(**TFIDF_SETTINGS)), ("clf", make_classifier(model))])
+    if model == "nb":
+        return Pipeline([("tfidf", 
+                          TfidfVectorizer(max_df=0.8, min_df=4, ngram_range=(1, 2))), 
+                         ("clf", make_classifier(model))])
+    if model == "logreg":
+        return Pipeline([("tfidf", 
+                          TfidfVectorizer(max_df=0.8, min_df=4, ngram_range=(1, 1))), 
+                         ("clf", make_classifier(model))])
+    if model == "linsvm":
+        return Pipeline([("tfidf", 
+                          TfidfVectorizer(max_df=0.8, min_df=1, ngram_range=(1, 1))), 
+                         ("clf", make_classifier(model))])
+
 
 
 def train_and_evaluate(model: str, number_of_classes: int = 6, splits=None, save: bool = True):
     """Train one model on the training part and evaluate it on the test part.
 
-    splits  the (train, val, test) tuple from load_splits(); loaded here if None
+    splits  the (train, val, test) tuple from load_splits(); loaded hereß if None
             (pass it in when you train several models, so the CSV is read only once)
     save    write the results to reports/results/
 
