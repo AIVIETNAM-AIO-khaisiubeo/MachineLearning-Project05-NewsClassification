@@ -2,10 +2,10 @@
     "model_name": "MiniLM embeddings + Logistic Regression",
     "target_name": "topic_group",
     "split": "test",
-    "accuracy": 0.8358,
-    "macro_f1": 0.8156,
-    "train_time_sec": 0.5197,
-    "pred_time_sec": 48.8821,
+    "accuracy": 0.8354,
+    "macro_f1": 0.8152,
+    "train_time_sec": 0.129,
+    "pred_time_sec": 5.0009,
     "num_samples": 2722,
     "class_report": {
         "comp": {
@@ -33,28 +33,28 @@
             "support": 570.0
         },
         "religion": {
-            "precision": 0.8611111111111112,
+            "precision": 0.8584615384615385,
             "recall": 0.7926136363636364,
-            "f1-score": 0.8254437869822485,
+            "f1-score": 0.8242245199409158,
             "support": 352.0
         },
         "science": {
-            "precision": 0.7876106194690266,
-            "recall": 0.7793345008756567,
-            "f1-score": 0.7834507042253521,
+            "precision": 0.7872340425531915,
+            "recall": 0.7775831873905429,
+            "f1-score": 0.7823788546255507,
             "support": 571.0
         },
-        "accuracy": 0.8357825128581925,
+        "accuracy": 0.8354151359294636,
         "macro avg": {
-            "precision": 0.8352057902263498,
-            "recall": 0.8022027080703893,
-            "f1-score": 0.8155573941623288,
+            "precision": 0.8347014319654485,
+            "recall": 0.8019108224895369,
+            "f1-score": 0.8151755413888065,
             "support": 2722.0
         },
         "weighted avg": {
-            "precision": 0.8359218265204289,
-            "recall": 0.8357825128581925,
-            "f1-score": 0.8345451110428619,
+            "precision": 0.8355001972068391,
+            "recall": 0.8354151359294636,
+            "f1-score": 0.8341625952015556,
             "support": 2722.0
         }
     },
@@ -104,8 +104,8 @@
             0.0070052539404553416,
             0.05779334500875657,
             0.03677758318739054,
-            0.02276707530647986,
-            0.7793345008756567
+            0.024518388791593695,
+            0.7775831873905429
         ]
     ],
     "confusion_matrix_counts": [
@@ -154,8 +154,8 @@
             4,
             33,
             21,
-            13,
-            445
+            14,
+            444
         ]
     ],
     "labels": [
@@ -167,7 +167,7 @@
         "science"
     ],
     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
-    "encoder_device": "cpu",
+    "encoder_device": "mps:0",
     "embedding_dimensions": 384,
     "best_C": 1.0,
     "c_search": [
@@ -183,34 +183,34 @@
         },
         {
             "C": 1.0,
-            "val_accuracy": 0.8486,
-            "val_macro_f1": 0.8215
+            "val_accuracy": 0.849,
+            "val_macro_f1": 0.8217
         },
         {
             "C": 3.0,
-            "val_accuracy": 0.8442,
-            "val_macro_f1": 0.8176
+            "val_accuracy": 0.846,
+            "val_macro_f1": 0.8198
         },
         {
             "C": 10.0,
-            "val_accuracy": 0.846,
-            "val_macro_f1": 0.8188
+            "val_accuracy": 0.8438,
+            "val_macro_f1": 0.8163
         },
         {
             "C": 30.0,
-            "val_accuracy": 0.8383,
-            "val_macro_f1": 0.8081
+            "val_accuracy": 0.842,
+            "val_macro_f1": 0.8135
         },
         {
             "C": 100.0,
-            "val_accuracy": 0.8361,
-            "val_macro_f1": 0.806
+            "val_accuracy": 0.8376,
+            "val_macro_f1": 0.8063
         }
     ],
-    "c_search_time_sec": 5.1724,
-    "encode_time_train_sec": 226.14,
-    "encode_time_test_sec": 48.88,
-    "encode_time_sec": 275.02,
-    "train_time_incl_encoding_sec": 226.66,
-    "classifier_pred_time_sec": 0.0021
+    "c_search_time_sec": 1.4333,
+    "encode_time_train_sec": 24.61,
+    "encode_time_test_sec": 5.0,
+    "encode_time_sec": 29.61,
+    "train_time_incl_encoding_sec": 24.74,
+    "classifier_pred_time_sec": 0.0009
 }

@@ -65,7 +65,7 @@ def make_pipeline(model: str) -> Pipeline:
     if model == "linsvm":
         return Pipeline([("tfidf", 
                           TfidfVectorizer(max_df=0.8, min_df=1, ngram_range=(1, 1))), 
-                         ("clf", make_classifier(model))])
+                         ("clf", makef_classifier(model))])
 
 
 

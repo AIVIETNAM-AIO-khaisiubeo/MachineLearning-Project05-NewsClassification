@@ -15,6 +15,10 @@ The first run downloads the encoder (about 90 MB) and encodes all 18,143 posts,
 which takes a few minutes on a laptop CPU and well under a minute on a GPU.
 """
 
+import sys 
+from unittest.mock import MagicMock # Giả lập module lzma để lừa Python vượt qua bước import 
+sys.modules["lzma"] = MagicMock() # Sau đó mới import các thư viện transformer / datasets import datasets from transformers import AutoModel, AutoTokenizer
+
 import argparse
 
 from newsclf.config import ROOT_DIR, set_seed

@@ -32,3 +32,8 @@ mlruns/
 .idea/
 .DS_Store
 Thumbs.db
+
+.GonMuonMay/ 
+*.pyc 
+__pycache__/ 
+.DS_Store

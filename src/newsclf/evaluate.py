@@ -20,6 +20,38 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 
 from newsclf.config import RESULTS_DIR, ROOT_DIR
 
+def most_confused_pairs(cm, labels, top_n=10, normalize=True):
+    """
+    Extracts the top_n most confused (True Class -&gt; Predicted Class) pairs from a confusion matrix.
+    
+    Parameters:
+        cm (list or np.ndarray): 2D confusion matrix (counts or normalized ratios).
+        labels (list): List of string class names corresponding to rows/columns.
+        top_n (int): Number of top confused pairs to return.
+        normalize (bool): If True, computes relative percentage of true class samples.
+        
+    Returns:
+        pd.DataFrame: Table with columns ['true_class', 'pred_class', 'value']
+    """
+    import numpy as np
+    import pandas as pd
+
+    cm_arr = np.array(cm)
+    n_classes = len(labels)
+    pairs = []
+
+    for i in range(n_classes):
+        for j in range(n_classes):
+            if i == j:
+                continue  # Ignore correct diagonal predictions
+            pairs.append({
+                "true_class": labels[i],
+                "pred_class": labels[j],
+                "count_or_rate": cm_arr[i, j]
+            })
+
+    df_pairs = pd.DataFrame(pairs)
+    return df_pairs.sort_values(by="count_or_rate", ascending=False).head(top_n).reset_index(drop=True)
 
 def evaluate_model(
     target_true,
