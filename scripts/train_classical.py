@@ -1,17 +1,3 @@
-"""Train and evaluate the classical models for both tasks (T8, T9).
-
-Run from the repository root:
-
-    python scripts/train_classical.py
-
-Trains TF-IDF + Naive Bayes, Logistic Regression and Linear SVM for the 6-class
-(topic_group) and the 20-class (newsgroup) task on data/splits/train_ids.csv,
-evaluates them on test_ids.csv and writes
-    reports/results/<model>_<task>_test.json   scores and times (in git)
-    models/tfidf_<model>_<6|20>.joblib (+ .json)  trained pipelines, saved with
-                                               newsclf.model_io.save_model (T12, not in git)
-"""
-
 from newsclf.classical import MODEL_NAMES, train_and_evaluate
 from newsclf.config import ROOT_DIR, set_seed
 from newsclf.data import load_splits
