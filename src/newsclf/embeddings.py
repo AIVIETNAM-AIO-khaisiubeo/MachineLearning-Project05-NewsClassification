@@ -1,17 +1,10 @@
-"""Modern model A (task T10): sentence embeddings + Logistic Regression.
+"""Modern model A: sentence embeddings + Logistic Regression.
 
-    from newsclf.embeddings import encode_splits, train_and_evaluate_embeddings
-
-    splits = load_splits()                      # the same split as the TF-IDF models
-    embeddings = encode_splits(splits)          # slow the first time, then read from disk
-    pipeline, results = train_and_evaluate_embeddings(20, splits, embeddings)
-
-How the model works
 1. A pretrained sentence-transformers model (all-MiniLM-L6-v2) turns each post into
-   384 numbers, its embedding. Posts with a similar meaning get similar embeddings,
-   even when they use different words. The encoder is used as it is: it is NOT
-   trained on our posts, so it cannot learn anything from the test set.
-2. Encoding is the slow step (minutes on a CPU), so the embeddings of each part of
+   384 numbers, its embedding. Posts with a similar meaning get similar embeddings.
+   The encoder is used as it is: it is NOT trained on our posts, so it cannot learn 
+   anything from the test set.
+2. Encoding is slow (minutes on a CPU), so the embeddings of each part of
    the split are saved once to data/processed/embeddings_<model>_<part>.npy (not in
    git). A small .json file next to each one records which posts it holds, so the
    embeddings are made again automatically when the split changes.
