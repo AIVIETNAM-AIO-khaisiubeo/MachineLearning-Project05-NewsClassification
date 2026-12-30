@@ -1,4 +1,4 @@
-"""From a pasted post to a prediction, for the UI (tasks T12, T19, T20).
+"""From a pasted post to a prediction, for the UI.
 
     from newsclf.predict import predict_post
 
@@ -7,8 +7,6 @@
     result["confidence"]   # 0.41, the probability of that label
     result["top"]          # [('comp.graphics', 0.41), ('comp.os.ms-windows.misc', 0.12), ...]
 
-The text is cleaned with the same clean_text() as the training posts (T5), so the
-models see the same kind of text in the UI as in training.
 """
 
 import numpy as np
@@ -21,11 +19,9 @@ DEFAULT_MODEL = "tfidf_logreg"  # best TF-IDF model on the 20-class task, and it
 
 def class_probabilities(model, texts) -> tuple[np.ndarray, str]:
     """Probabilities of every class for every text, and where they come from.
-
     Logistic Regression and Naive Bayes give probabilities (predict_proba). Linear SVM
     gives only scores (decision_function); they are turned into numbers between 0 and 1
-    that add up to 1 with the softmax function. These are NOT calibrated probabilities:
-    bonus task B4 replaces them with calibrated ones (CalibratedClassifierCV).
+    that add up to 1 with the softmax function.
     """
     if hasattr(model, "predict_proba"):
         return np.asarray(model.predict_proba(texts)), "predict_proba"
