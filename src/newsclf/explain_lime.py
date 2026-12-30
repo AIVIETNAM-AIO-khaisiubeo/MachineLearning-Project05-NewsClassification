@@ -1,4 +1,4 @@
-"""Explain a single prediction with LIME (task T18).
+"""Explain a single prediction with LIME.
 
     from newsclf.explain_lime import explain
 
@@ -72,7 +72,6 @@ def explain(text: str, model_key: str = DEFAULT_MODEL, number_of_classes=20, lab
         # the encoder is loaded now, because the model has already made a prediction
         text = cut_to_encoder_limit(text, model.named_steps["embed"]._encoder)
 
-    # A new explainer with the same seed every time, so the same post always gets the same weights.
     # feature_selection="none": the linear model uses all words, and we keep the strongest ones
     explainer = LimeTextExplainer(random_state=SEED, feature_selection="none")
     explanation = explainer.explain_instance(text, predict, labels=[class_index], num_samples=num_samples)
