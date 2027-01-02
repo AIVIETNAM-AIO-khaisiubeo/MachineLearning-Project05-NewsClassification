@@ -1,0 +1,14 @@
+# Theme of the app. Buttons and controls are dark slate on purpose: in the results,
+# blue and orange are kept for the influence of the words (see app/style.css).
+[theme]
+base = "light"
+primaryColor = "#2f3e50"
+textColor = "#1f2a37"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f6f9"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"  # no Deploy button during the demo
